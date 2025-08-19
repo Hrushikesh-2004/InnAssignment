@@ -1,0 +1,141 @@
+<div *ngIf="viewId" class="id-Section">
+    <div *ngIf="viewId" class="backdrop" (click)="viewId=false"></div>
+
+        <div *ngIf="viewId" class="id-container">
+            <div class="id-card">
+                <div class="image">
+                    <img [src]=" helperDetails?.profilePic
+                        ? helperDetails.profilePic
+                        : getAvatarUrl(helperDetails.fullName)" alt="Profile Image" />
+                </div>
+
+                <div class="left-container"></div>
+                <div class="id-containerp-bottom-rigth">
+                    <div class="helper-content">
+
+                        <h2 class="helper-name item">{{helperDetails.fullName}}</h2>
+                        <p class="item">{{helperDetails.serviceType}}</p>
+
+                        <div class="qrcode-container">
+                            <img [src]="helperDetails.qrCode" alt="Helper QR Code" height="100px" width="100px" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+
+<div *ngIf="!viewId" class="helper-details-container">
+
+    <div class="helper-details-profile">
+        <div class="profile-img items">
+            <img [src]=" helperDetails?.profilePic
+            ? helperDetails.profilePic
+            : getAvatarUrl(helperDetails?.fullName)" alt="Profile Image" />
+
+
+            <div>
+                <h3>{{helperDetails.fullName}}</h3>
+                <p style="color: #888;">{{helperDetails.serviceType}}</p>
+            </div>
+        </div>
+
+        <div class="options items">
+            <i class="pi pi-pencil pi-border" style="cursor: pointer; color: blue;" [routerLink]="['/', helperDetails._id]">
+            </i>
+            <i class="pi pi-trash pi-border" (click)="handleDelete(helperDetails._id)" style="color: red;">
+            </i>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="helper-employee-details">
+        <h2 class="details-heading">Employee Id</h2>
+
+        <div class="info-row">
+            <span class="label">Identification Card:</span>
+            <span (click)="viewID()" class="value" style="color: rgb(145, 145, 250); cursor: pointer;">
+                <i class="pi pi-eye"></i>
+                View
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Employee Code:</span>
+            <span class="value">{{ helperDetails.employeeId || '-'}}</span>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="helper-details-personal">
+        <h2 class="details-heading">Personal Details</h2>
+
+        <div class="info-row">
+            <span class="label">Gender:</span>
+            <span class="value">{{ helperDetails.gender || '-'}}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Languages:</span>
+            <span class="value">{{ helperDetails.languages.join(',') || '-'}}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Mobile:</span>
+            <span class="value">{{ helperDetails.phone || '-'}}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Email:</span>
+            <span class="value">{{ helperDetails.email || '-' }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">KYC doc: </span>
+            <span *ngIf="helperDetails.kycDoc" (click)="viewDocument()" class="value" style="color: rgb(145, 145, 250); cursor: pointer;;">
+                <i class="pi pi-eye"></i>
+                View
+            </span>
+            <span *ngIf="!helperDetails.kycDoc" class="value" style="color: rgb(145, 145, 250); cursor: pointer;;">
+                <i class="pi pi-eye-slash"></i>
+                No Document
+            </span>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="helper-details-service">
+        <h2 class="details-heading">Service Details</h2>
+        <div class="info-row">
+            <span class="label">Type:</span>
+            <span class="value">{{ helperDetails.serviceType || '-' }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Organization:</span>
+            <span class="value">{{ helperDetails.orgName || '-' }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Joined On:</span>
+            <span class="value">{{ helperDetails.joinedOn |date: 'dd/MM/yyyy' }}</span>
+        </div>
+    </div>
+
+    <!-- <hr>
+
+
+
+    <h4>QR CODE: </h4>
+    <qrcode [qrdata]="qrValue" [width]="200" [errorCorrectionLevel]="'M'"></qrcode> -->
+
+</div>
+

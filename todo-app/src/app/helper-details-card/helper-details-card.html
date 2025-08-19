@@ -1,0 +1,74 @@
+<div class="helper-details-container">
+
+    <div class="helper-details-profile">
+        <div class="profile-img">
+            <img [src]="profilePicUrl"
+     alt="Profile Image" />
+
+        </div>
+        <div>
+            <h3>{{helperDetails.fullName}}</h3>
+            <p>{{helperDetails.serviceType}}</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="helper-details-personal">
+        <h2 class="details-heading">Personal Details</h2>
+
+        <div class="info-row">
+            <span class="label">Gender:</span>
+            <span class="value">{{ helperDetails.gender || '-'}}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Languages:</span>
+            <span class="value">{{ helperDetails.languages || '-'}}</span>
+        </div>
+        
+        <div class="info-row">
+            <span class="label">Mobile:</span>
+            <span class="value">{{ helperDetails.phone || '-'}}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Email:</span>
+            <span class="value">{{ helperDetails.email || '-' }}</span>
+        </div>
+
+       <div class="info-row">
+        <span class="label">KYC doc: </span>
+        <span class="value">
+            <ng-container *ngIf="helperDetails?.kycDoc?.name; else noDoc">
+                <i style="color: red;" class="pi pi-file-pdf"></i>
+                {{ helperDetails.kycDoc.name }}
+            </ng-container>
+            <ng-template #noDoc>-</ng-template>
+        </span>
+      </div>
+
+
+
+    </div>
+
+    <hr>
+
+    <div class="helper-details-service">
+        <h2 class="details-heading">Service Details</h2>
+        <div class="info-row">
+            <span class="label">Type:</span>
+            <span class="value">{{ helperDetails.serviceType || '-' }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Organization:</span>
+            <span class="value">{{ helperDetails.orgName || '-' }}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Joined On:</span>
+            <span class="value">{{ helperDetails.date }}</span>
+        </div>
+    </div>
+</div>

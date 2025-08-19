@@ -1,0 +1,109 @@
+<div class="helper-title-section">
+  <p class="helper-title">Helpers</p>
+  <i class="pi pi-ellipsis-v"></i>
+</div>
+
+
+<div class="nav-options">
+
+  <div class="nav-options-left">
+    <i class="pi pi-sort-alt pi-border" (click)="sortSelect = !sortSelect"></i>
+
+    <div class="backdrop" *ngIf="sortSelect" (click)="sortSelect = false"></div>
+
+    <div class="overlay" *ngIf="sortSelect">
+      Sort by
+      <p matRipple class="sort-select" (click)="sortByName();" [class.active]="selectedSort === 'name'">Helpers
+        Name(A-Z)
+        <i *ngIf="selectedSort === 'name'" class="pi pi-check"></i>
+      </p>
+      <p matRipple class="sort-select" (click)="sortById()" [class.active]="selectedSort === 'id'">Employee ID
+        <i *ngIf="selectedSort === 'id'" class="pi pi-check"></i>
+
+      </p>
+    </div>
+
+    <i class="pi pi-filter pi-border" (click)="filterSelect = !filterSelect"></i>
+
+    <div class="backdrop" *ngIf="filterSelect"
+      (click)="filterSelect = false; selectedServices.reset(); selectedOrganizations.reset()">
+    </div>
+
+
+    <div class="filter-overlay" *ngIf="filterSelect">
+      <h3>Filter By</h3>
+      <label for="Service">Service</label>
+      <app-searchable-select [items]="[
+        'Plumbing', 'Electrician', 'Cleaning', 'Carpentry', 'Painting', 'Pest Control',
+        'Appliance Repair', 'Gardening', 'Laundry', 'Babysitting', 'Cooking', 'Security',
+        'Elderly Care', 'Vehicle Washing', 'Masonry', 'AC Servicing', 'Internet Setup',
+        'Home Automation', 'Roof Repair', 'Sewage Maintenance' ]"
+     [placeholder]="'Select Services'" [control]="selectedServices"></app-searchable-select>
+      <br>
+      <label for="Organization">Organization</label>
+      <app-searchable-select [items]="['ASBL', 'Springers Helpers']" [placeholder]="'Select Organization'"
+        [control]="selectedOrganizations"></app-searchable-select>
+      <br>
+      <div class="button-options">
+        <div matRipple (click)="resetFilters()"> <i class="pi pi-sync"></i>Reset</div>
+        <button matRipple (click)="applyFilters()">Apply</button>
+      </div>
+    </div>
+
+    <i class="pi pi-calendar pi-border"></i>
+
+
+    <div class="mat-fields">
+      <i class="pi pi-search"></i>
+      <input type="text" placeholder="Name, Employee Id, Phone" [formControl]="searchControl" class="search-input"
+        style="width: 200px;" />
+    </div>
+
+    <span class="value">{{totalHelpers}} helpers</span>
+  </div>
+
+  <div class="nav-options-right">
+    <i class="pi pi-download pi-border"></i>
+    <a routerLink="/addHelper">
+      <i class="pi pi-plus" style="display: inline; border: none;"></i>
+      Add Helper
+    </a>
+  </div>
+
+</div>
+
+<div class="helper-details-container layout-parent">
+
+  <div class="helper-users-list layout-left" infiniteScroll [infiniteScrollDistance]="0.4"
+    [infiniteScrollThrottle]="200" [scrollWindow]="false" (scrolled)="onScroll()">
+
+    <div *ngFor="let helper of helperUsersList; index as i" class="helper-collapsed" (click)="selectHelper(i)"
+      [class.active]="i === selectedIndex">
+
+      <div class="helper-container">
+        <div class="helper-info">
+          <img class="avatar" [src]=" helper?.profilePic
+        ?  helper.profilePic
+        : getAvatarUrl(helper?.fullName)" alt="Profile Image">
+          <div class="helper-text">
+            <p class="label">{{ helper?.fullName }}</p>
+            <p class="value">{{ helper?.serviceType }}</p>
+          </div>
+        </div>
+
+        <div class="households">
+          <p class="value">0 HouseHolds</p>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      Loading...
+    </div>
+  </div>
+
+  <div class="selected-helper-details layout-right" *ngIf="filteredList.length > 0">
+    <app-edit-helper-card [helperDetails]="filteredList[selectedIndex]" (updated)="infiniteScroll()">
+    </app-edit-helper-card>
+  </div>
+</div>

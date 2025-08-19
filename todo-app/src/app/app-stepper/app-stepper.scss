@@ -1,0 +1,196 @@
+
+mat-vertical-stepper {
+  border-radius: 20px;
+  border-color: black;
+  padding: 0.2rem;
+  height: 100%;
+  background-color: #f8fafb !important;
+  // box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+
+// .step-content {
+//   flex: 1;
+//   background-color: #ffffff;
+//   border-radius: 10px;
+//   padding: 2rem 1.5rem;
+//   // box-shadow: 0 1px 5px rgba(0, 0, 0, 0.06);
+// }
+
+.form-wrapper {
+  display: grid;
+  gap: 1.5rem;
+
+  .upload-image {
+    height: 7rem;
+    aspect-ratio: 1;
+    background-color: rgb(223, 221, 241);
+    border: 2px dashed rgb(150, 141, 251);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: rgb(213, 211, 241);
+      border-color: rgb(120, 111, 241);
+    }
+  }
+
+  .material-symbols-outlined {
+    color: rgb(150, 141, 251);
+    font-size: 36px;
+  }
+
+  .img-text {
+    color: rgb(150, 141, 251);
+    margin-top: 4px;
+    font-size: 14px;
+  }
+}
+
+.kyc-wrapper{
+  width: 6rem;
+  
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px dashed rgb(150, 141, 251);
+  background-color: rgb(213, 211, 241);
+  color: rgb(120, 111, 241);
+}
+
+.btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+
+  .btn {
+    background-color: black;
+    color: white;
+    padding: 10px 20px;
+    font-size: small;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: #333;
+    }
+  }
+}
+
+.service-wrapper,
+.organization-selector-wrapper,
+.full-name-wrapper,
+.languages-dropdown-wrapper,
+.gender-selector-wrapper,
+.phone-input-wrapper,
+.email-input-wrapper,
+.vehicle-selector-wrapper,
+.vehicle-input-wrapper {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 80%;
+}
+
+
+::ng-deep .mat-step-icon {
+  font-size: 0;
+  background-color: transparent !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+}
+
+::ng-deep .mat-step-icon::after {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #bdbdbd; 
+  transition: background-color 0.3s ease;
+}
+
+::ng-deep .mat-step-icon.mat-step-icon-selected::after {
+  background-color: #3f51b5 !important;
+}
+
+::ng-deep .mat-step-icon.mat-step-icon-state-done::after {
+  background-color: #4caf50 !important;
+}
+
+::ng-deep .mat-step-label {
+  display: none;
+}
+
+// Proper vertical spacing between stepper headers
+::ng-deep .mat-vertical-stepper-header {
+  align-items: center;
+  padding: 12px 0;
+}
+
+::ng-deep .mat-vertical-stepper-header:not(:last-child) {
+  margin-bottom: 12px;
+}
+
+.additional-document{
+    width: 24%;
+    aspect-ratio: 1;
+    background-color: #dadaf3;
+    display: grid;
+    place-items: center;
+    border-radius: 5%;
+}
+
+.button-wrapper{
+  display: flex;
+  margin-left: 75%;
+  gap: 1rem;
+  margin-top: 2rem;
+
+  button{
+    padding: 0.3rem 0.6rem;
+    text-align: center;
+  }
+}
+
+
+.content-wrapper{
+  height: 90%;
+  width: 100%;
+  display: flex;
+  padding: 1rem;
+  justify-content: space-between;
+
+  .stepper-template{
+      height: 95%;
+      width: 28%;
+      box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+      position: sticky;
+      top: 0;
+      border-radius: 3%;
+  }
+
+  .step-content{
+      height: 95%;
+      width: 70%;
+      border-radius: 12px;
+      padding: 0.8rem;
+      box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+
+  }
+}
+
+
+  

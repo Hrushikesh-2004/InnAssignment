@@ -1,0 +1,68 @@
+<div class="helper-title-section">
+    <p routerLink="/" style="cursor: pointer;" class="helper-title"><i class="pi pi-angle-left"></i> Add Helper</p>
+    <i class="pi pi-ellipsis-v"></i>
+</div>
+
+<div class="content-wrapper">
+
+    <div class="stepper-template">
+        <mat-vertical-stepper [linear]="true" #stepper>
+            <mat-step [stepControl]="profileForm">
+                <ng-template matStepLabel>Helper Details</ng-template>
+            </mat-step>
+            <mat-step [stepControl]="additionalFormGroup">
+                <ng-template matStepLabel>Additional Documents</ng-template>
+            </mat-step>
+            <mat-step [stepControl]="reviewDetails">
+                <ng-template matStepLabel>Review</ng-template>
+            </mat-step>
+        </mat-vertical-stepper>
+    </div>
+
+    <div class="step-content">
+        <div style="height: 90%; overflow: scroll;">
+            <ng-container [ngSwitch]="stepper.selectedIndex">
+
+                <div *ngSwitchCase="0">
+                    <app-form [profileForm]="profileForm" (photoChanged)="previewUrl = $event"></app-form>
+                </div>
+
+                <form *ngSwitchCase="1" [formGroup]="additionalFormGroup">
+                    <h3>Additional Documents</h3>
+                    <section class="kyc-wrapper">
+                        <div class="additional-document">
+                            <label for="document">
+                                <span class="material-symbols-outlined">
+                                    cloud_upload
+                                </span>
+                                <input id="document" type="file" (change)="onFileChange($event)" hidden />
+                            </label>
+                        </div>
+                        <p *ngIf="additionalDocument">File Name: {{additionalDocument}}</p>
+                    </section>
+                </form>
+
+                <div *ngSwitchCase="2">
+                    <h3>Review Details</h3>
+                    <app-helper-details-card 
+                        [helperDetails]="combinedFormData"
+                        [previewUrl]="previewUrl"
+                    >
+                    </app-helper-details-card>
+                </div>
+
+            </ng-container>
+        </div>
+
+        <div class="button-wrapper" style="height: 5%;">
+            <button mat-button (click)="prevStep(stepper)" [disabled]="stepper.selectedIndex === 0">
+                Previous
+            </button>
+
+            <button mat-button color="primary" (click)="nextClick(stepper)">
+                {{ stepper.selectedIndex === stepper.steps.length - 1 ? 'Submit' : 'Next' }}
+            </button>
+        </div>
+    </div>
+
+</div>

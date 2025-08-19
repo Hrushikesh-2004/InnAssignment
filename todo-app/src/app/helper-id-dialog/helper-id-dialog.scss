@@ -1,0 +1,126 @@
+.id-container{
+    // border: 10px solid black;
+    width: 100%;           
+    height: 100%;          
+    min-height: 500px; 
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 3rem;
+
+    button{
+        padding: 0.2rem 0.4rem;
+    }
+
+    i{
+        margin-right: 0.4rem;
+    }
+}
+
+.pi-times{
+    position: absolute;
+    right: 27px;
+    top: 17px;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+.id-card{
+
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    display: flex;
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    height: 80%;
+    width: 80%;
+}
+
+.left-container{
+    width: 30%;
+    height: 100%;
+    // background-color: yellow;
+    overflow: hidden;
+    background-image: url("/buildings.png");
+    background-size: cover;    /* cover whole area */
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-right: 0;  
+    opacity: 0.6;
+}
+
+.right-container{
+    width: 70%;
+    height: 100%;
+    background-color: green;
+    overflow: hidden;
+
+    background-image: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+url("/InncirclesLogo.png");
+    background-size: cover;    
+    background-repeat: no-repeat;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    p{
+        font-size: 1rem;
+    }
+}
+
+.helper-name{
+    text-transform: uppercase;
+    height: fit-content;
+    font-size: x-large;
+    // line-gap-override: 10px;
+}
+
+.item{
+    margin: 2rem;
+}
+
+.image{
+    position: absolute;
+    height: 8rem;
+    top: 4rem;
+    left: 10rem;
+    aspect-ratio: 1;
+    background-color: #f6f6f7;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+
+    img{
+        height: 7rem;
+        width: 7rem;
+        border-radius: 50%;
+    }
+}
+
+.helper-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 2rem;
+}
+
+.qrcode-container{
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    display: grid;
+    place-items: center;
+    width: 60%;
+    background-color: white;
+}
+
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important; 
+    print-color-adjust: exact !important; 
+  }
+}

@@ -1,0 +1,29 @@
+<div class="id-container">
+  <i class="pi pi-times" (click)="onCloseClick()"></i>
+  <div class="id-card" id="print-area">
+    <div class="image">
+      <img [src]=" data.profilePic
+            ? data.profilePic
+            : getAvatarUrl(data.fullName)" 
+            alt="Profile Image"/>
+    </div>
+
+    <div class="left-container"></div>
+    <div class="right-container">
+      <div class="helper-content">
+        <div>
+          <h2 class="helper-name item">{{data.fullName}}</h2>
+          <p class="item">{{data.serviceType}}</p>
+        </div>
+  
+        <div class="qrcode-container">
+            <img [src]="data.qrCode" alt="Helper QR Code" height="100px" width="100px" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button (click)="printSection()"><i class="pi pi-download"></i>Download</button>
+</div>
+
+

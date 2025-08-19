@@ -1,0 +1,24 @@
+<div class="overlay" *ngIf="dropdownOpen" (click)="dropdownOpen = false"></div>
+
+<div class="dropdown" (click)="dropdownOpen = true">
+  <span *ngIf="!control.value || control.value.length === 0">
+    {{ placeholder }}
+  </span>
+  <span *ngIf="control.value && control.value.length > 0">
+    {{ getValues() }}
+  </span>
+
+
+  <div class="dropdown-content" *ngIf="dropdownOpen" (click)="$event.stopPropagation()">
+    <input class="dropdown-items" type="text" [formControl]="searchCtrl" placeholder="Search..."
+      (click)="$event.stopPropagation()">
+
+    <div class="options" *ngFor="let item of filteredItems">
+      <label class="dropdown-items">
+        <input type="checkbox" [checked]="isSelected(item)" (change)="toggleItem(item, $event)">
+        {{ item }}
+      </label>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+.dialog-container{
+    padding: 0.6rem 1.4rem;
+    height: 100%;
+    width: 100%;
+
+    mat-form-field{
+        width: 100%;
+    }
+}
+
+.details-section{
+    height: 90%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.kyc-document{
+    width: 100%;
+    height: 40%;
+    border: 1px dashed #6b6bfb;
+    background-color: #eaeafb;
+    display: grid;
+    place-items: center;
+    border-radius: 2%;
+
+    span{
+        color: #8d8deb;
+    }
+}
+
+.title-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom:1px solid rgb(226, 225, 225);
+}
+
+.preview-pdf{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.dialog-buttons{
+    padding-left: 75%;
+    padding-top: 0.5rem;
+    width: 100%;
+    border-top: 1px solid rgb(226, 225, 225);
+    display: flex;
+
+    button{
+        margin: 0.3rem;
+        padding: 0.2rem 0.6rem;
+        background-color: white;
+        border: 1px solid rgb(176, 174, 174);
+        border-radius: 10%;
+    }
+
+    .blue-button{
+        background-color: rgb(110, 110, 248);
+        color: white;
+    }
+}

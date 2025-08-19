@@ -1,0 +1,39 @@
+<div class="helper-title-section">
+    <p routerLink="/" style="cursor: pointer;" class="helper-title"><i class="pi pi-angle-left"></i> Edit Helper</p>
+    <i class="pi pi-ellipsis-v"></i>
+</div>
+
+<div class="layout-parent">
+  <div class="layout-left">
+    <p (click)="selectedIndex = 0" class="item" [class.active]="selectedIndex === 0">
+      <i class="pi pi-user-edit"></i>
+      Helper Details
+    </p>
+    <p (click)="selectedIndex = 1" class="item" [class.active]="selectedIndex === 1">
+      <i class="pi pi-book"></i>
+      Documents
+    </p>
+  </div>
+  <div class="layout-right">
+    <ng-container [ngSwitch]="selectedIndex">
+      <app-form *ngSwitchCase="0" [profileForm]="profileForm" [previewURL]="previewURL"></app-form>
+
+      <form *ngSwitchCase="1" [formGroup]="additionalFormGroup">
+        <h3>Additional Documents</h3>
+        <section class="kyc-wrapper">
+          <div class="additional-document">
+            <label for="document">
+              <span class="material-symbols-outlined">
+                cloud_upload
+              </span>
+              <input id="document" type="file" (change)="onFileChange($event)" hidden />
+            </label>
+          </div>
+          <p *ngIf="additionalDocument">File Name: {{additionalDocument}}</p>
+        </section>
+      </form>
+
+    </ng-container>
+    <button (click)="handleSubmit()" style="margin-left: 80%; padding: 0.4rem; margin-top: 2rem;">Save Changes</button>
+  </div>
+</div>

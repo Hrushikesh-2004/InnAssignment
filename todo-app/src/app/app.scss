@@ -1,0 +1,14 @@
+::ng-deep .helper-title-section{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 2rem;
+  margin:  1rem 0rem;
+  border-bottom: 1px solid #d6d3d3;
+
+  .helper-title{
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-left: 1rem;
+  }
+}
