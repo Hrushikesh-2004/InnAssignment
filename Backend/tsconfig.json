@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    /* Core Settings */
+    "target": "ES2020",                         // Modern JS output
+    "module": "CommonJS",                       // For Node.js
+    "lib": ["ES2020"],                          // Use latest JS features
+    "moduleResolution": "node",                 // Resolve node modules
+
+    /* Output Settings */
+    "rootDir": "src",                           // Source folder
+    "outDir": "dist",                           // Compiled output
+
+    /*INCLUDED BY ME*/
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    /* Interop and Compatibility */
+    "esModuleInterop": true,                    // Fix for `import express from 'express'`
+    "resolveJsonModule": true,                  // Allow importing JSON
+    "allowSyntheticDefaultImports": true,       // Support default imports from CJS modules
+
+    /* Type Checking */
+    "strict": true,                             // Enable strict mode
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    /* Other Settings */
+    "sourceMap": true,                          // Generate .map files
+    "skipLibCheck": true,                       // Speed up builds
+    "forceConsistentCasingInFileNames": true    // Avoid casing bugs in imports
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
