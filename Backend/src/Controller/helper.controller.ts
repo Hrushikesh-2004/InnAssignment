@@ -6,16 +6,17 @@ import { plainToClass } from "class-transformer";
 import { validate } from "class-validator";
 
 export class HelperController {
-  constructor(private helperService: HelperService) {}
+  constructor(private helperService: HelperService) { }
 
   static getFilePath(file: Express.Multer.File) {
+    if (!file) return '';  //if no file, '' instead of 'null'
     return `http://localhost:5000/uploads/${file.filename}`;
   }
 
 
 
   createHelper = async (req: Request, res: Response) => {
-    
+
     if (typeof req.body.languages === 'string') {
       req.body.languages = JSON.parse(req.body.languages);
     }
@@ -24,31 +25,22 @@ export class HelperController {
     const errors = await validate(dto);
 
     if (errors.length > 0) {
-    // Extract readable messages
-    const messages = errors.flatMap(err => {
+      const messages = errors.flatMap(err => {
         return err.constraints ? Object.values(err.constraints) : [];
-    });
+      });
 
-    return res.status(400).json({
+      return res.status(400).json({
         message: 'Validation Failed',
         errors: messages
-    });
+      });
     }
-    
+
     try {
       const files = req.files as { [fieldName: string]: Express.Multer.File[] };
 
-      if (files?.profilePic?.[0]) {
-        dto.profilePic =  HelperController.getFilePath(files.profilePic[0]);
-      }
-
-      if (files?.kycDoc?.[0]) {
-        dto.kycDoc =  HelperController.getFilePath(files.kycDoc[0]);
-      }
-
-      if (files?.otherDocs?.[0]) {
-        dto.otherDocs =  HelperController.getFilePath(files.otherDocs[0]);
-      }
+      dto.profilePic = HelperController.getFilePath(files?.profilePic?.[0]);
+      dto.kycDoc = HelperController.getFilePath(files?.kycDoc?.[0]);
+      dto.otherDocs = HelperController.getFilePath(files?.otherDocs?.[0]);
 
       const helper = await this.helperService.createHelper(dto);
       res.status(201).json(helper);
@@ -58,7 +50,7 @@ export class HelperController {
   };
 
   updateHelper = async (req: Request, res: Response) => {
-    
+
     if (typeof req.body.languages === 'string') {
       req.body.languages = JSON.parse(req.body.languages);
     }
@@ -66,33 +58,32 @@ export class HelperController {
     const dto = plainToClass(UpdateUserDto, req.body);
     const id = req.params.id;
     const errors = await validate(dto);
-    
-    if (errors.length > 0) {
-    const messages = errors.flatMap(err => {
-        return err.constraints ? Object.values(err.constraints) : [];
-    });
 
-    return res.status(400).json({
+    if (errors.length > 0) {
+      const messages = errors.flatMap(err => {
+        return err.constraints ? Object.values(err.constraints) : [];
+      });
+
+      return res.status(400).json({
         message: 'Validation Failed',
         errors: messages
-    });
+      });
     }
 
     try {
       const files = req.files as { [fieldName: string]: Express.Multer.File[] };
 
       if (files?.profilePic?.[0]) {
-        dto.profilePic =  HelperController.getFilePath(files.profilePic[0]);
+        dto.profilePic = HelperController.getFilePath(files.profilePic[0]);
       }
 
       if (files?.kycDoc?.[0]) {
-        dto.kycDoc =  HelperController.getFilePath(files.kycDoc[0]);
+        dto.kycDoc = HelperController.getFilePath(files.kycDoc[0]);
       }
 
       if (files?.otherDocs?.[0]) {
-        dto.otherDocs =  HelperController.getFilePath(files.otherDocs[0]);
+        dto.otherDocs = HelperController.getFilePath(files.otherDocs[0]);
       }
-
 
       const helper = await this.helperService.updateHelper(id, dto);
       res.status(201).json(helper);
@@ -130,7 +121,7 @@ export class HelperController {
 
   filterHelpers = async (req: Request, res: Response) => {
     try {
-      const {skip, limit, searchTerm, services, organizations, sortBy} = req.body;
+      const { skip, limit, searchTerm, services, organizations, sortBy } = req.body;
 
       const result = await this.helperService.filterHelpers(skip, limit, searchTerm, services, organizations, sortBy);
       res.status(200).json(result);

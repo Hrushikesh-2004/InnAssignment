@@ -37,7 +37,9 @@ export class HelperRepository {
         return await Helper.findByIdAndUpdate(
             id,
             { $set: dto },
-            { new: true }
+            { new: true,
+             omitUndefined: true  //prevents overwriting fields which are undefined, (for files)
+            }
         );
     }
 

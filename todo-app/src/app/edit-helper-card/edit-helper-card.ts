@@ -4,7 +4,7 @@ import { RouterModule } from '@angular/router';
 import { Api } from '../api';
 import { MatDialog } from '@angular/material/dialog';
 import { HelperIdDialog } from '../helper-id-dialog/helper-id-dialog';
-import { DocumentsDialog } from '../documents-dialog/documents-dialog';
+// import { DocumentsDialog } from '../documents-dialog/documents-dialog';
 import { CommonModule } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 

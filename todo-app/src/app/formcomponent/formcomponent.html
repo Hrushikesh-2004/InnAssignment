@@ -142,7 +142,9 @@
     <section *ngIf="profileForm.get('vehicleType')?.value && profileForm.get('vehicleType')?.value !== 'Cycle'" class="vehicle-input-wrapper">
       <p>Vehicle Number*</p>
       <mat-form-field appearance="outline">
-        <input matInput type="text" formControlName="vehicleNumber" placeholder="TG01AB1234">
+        <input matInput type="text" formControlName="vehicleNumber" placeholder="TG01AB1234"
+          (input)="profileForm.get('vehicleNumber')?.setValue($event.target.value.toUpperCase(), { emitEvent: false })"
+        >
         <mat-error
           *ngIf="profileForm.get('vehicleNumber')?.hasError('required') && profileForm.get('vehicleNumber')?.touched">
           This field is mandatory.
