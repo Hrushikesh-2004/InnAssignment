@@ -31,6 +31,7 @@
     "angularx-qrcode": "^20.0.0",
     "html2canvas": "^1.4.1",
     "ngx-infinite-scroll": "^20.0.0",
+    "ngx-skeleton-loader": "^11.2.1",
     "primeicons": "^7.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

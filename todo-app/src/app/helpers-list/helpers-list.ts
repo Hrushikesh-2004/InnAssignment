@@ -18,7 +18,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { Api } from '../api';
 import { MatRippleModule } from '@angular/material/core';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-
+import { NgxSkeletonLoaderModule } from 'ngx-skeleton-loader';
+import { CardSkeleton } from '../card-skeleton/card-skeleton';
 
 @Component({
   selector: 'app-helpers-list',
@@ -30,10 +31,10 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
     MatTableModule,
     MatRippleModule,
     InfiniteScrollDirective,
-
+    CardSkeleton,
     SearchableSelectComponent,
     EditHelperCard,
-    MatFormFieldModule, MatInputModule, MatIconModule
+    MatFormFieldModule, MatInputModule, MatIconModule, NgxSkeletonLoaderModule
   ],
   templateUrl: './helpers-list.html',
   styleUrl: './helpers-list.scss'
@@ -72,11 +73,13 @@ export class HelpersList implements OnInit {
 
 
 
-  infiniteScroll() {
+  async infiniteScroll() {
     if (this.loading || !this.hasMoreHelpers) return;
     console.log('loading...');
 
     this.loading = true;
+    await this.delay(500);
+
     this.serviceApi.getAllHelpers(this.skip, this.limit, this.searchControl.value ?? '', this.selectedServices.value ?? [], this.selectedOrganizations.value ?? [], this.selectedSort ?? 'id').subscribe({
       next: (response) => {
         this.helperUsersList = response.users;
@@ -94,11 +97,17 @@ export class HelpersList implements OnInit {
     });
   }
 
-  refreshList() {
+  delay(ms: number) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async refreshList() {
     if (this.loading) return;
     console.log('loading...');
 
     this.loading = true;
+    await this.delay(500);
+    
     this.serviceApi.filterHelpers(this.skip, this.limit, this.searchControl.value ?? '', this.selectedServices.value ?? [], this.selectedOrganizations.value ?? [], this.selectedSort ?? 'id').subscribe({
       next: (response) => {
         this.helperUsersList = response.users;
